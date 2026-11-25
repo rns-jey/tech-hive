@@ -1,6 +1,5 @@
-import { SignIn } from "@clerk/nextjs";
-import React from "react";
+import { Fragment } from "react";
 
 export default function Page() {
-  return <SignIn />;
+  return <Fragment />;
 }

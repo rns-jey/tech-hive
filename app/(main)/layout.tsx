@@ -1,10 +1,9 @@
-import PageHeader from "@/components/organisms/page-header";
-import { initialProfile } from "@/lib/initial-profile";
+import AppHeader from "@/components/organisms/AppHeader";
 
 export default async function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageHeader />
+      <AppHeader />
       {children}
     </>
   );
