@@ -1,6 +1,3 @@
-import { Separator } from "@/components/atoms/separator";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/organisms/card";
-
 export default async function Home() {
   // const posts = await db.post.findMany({
   //   include: { author: true },
@@ -69,87 +66,19 @@ export default async function Home() {
   ];
 
   return (
-    <div className="  flex space-x-4">
-      {/* <div className="w-60 p-4 max-w-xs bg-white">Tech Hive is a community of 1,980,279 amazing developers</div> */}
-
-      <div className="w-60">
-        {/* <SignedOut>
-          <Card>
-            <CardHeader>
-              <CardTitle>Tech Hive is a community of 1,980,279 amazing developers</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p>We&apos;re a place where coders share, stay up-to-date and grow their careers.</p>
-            </CardContent>
-            <CardFooter className="flex flex-col space-y-1">
-              <SignUpButton>
-                <Button className="w-full" variant="outline">
-                  Create account
-                </Button>
-              </SignUpButton>
-
-              <SignInButton>
-                <Button className="w-full" variant="ghost">
-                  Login
-                </Button>
-              </SignInButton>
-            </CardFooter>
-          </Card>
-        </SignedOut> */}
-        <div className="flex flex-col">
-          <div>Home</div>
-          <div>Code of Conduct</div>
-          <div>Privacy Policy</div>
-          <div>Terms of use</div>
-        </div>
+    <div className="">
+      <div>
+        <p className="text-4xl">What are we mastering today, JM?</p>
+        <p>Every topic is an exam you can retake as often as you like.</p>
       </div>
 
-      <div className="flex flex-col flex-1 space-y-2">
-        <div className="flex space-x-6">
-          <p>Relevant</p>
-          <p>Latest</p>
-          <p>Top</p>
+      <div className="shadow-lg">
+        <div className="w-11 aspect-[0.866] flex items-center justify-center bg-amber-400 [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)]">
+          CF
         </div>
-        {/* {posts.map((post: PostWithAuthor) => (
-          <Card key={post.id}>
-            <CardHeader>
-              <Avatar>
-                <AvatarImage src={post.author.imageUrl} alt="@shadcn" />
-                <AvatarFallback>CN</AvatarFallback>
-              </Avatar>
-              <CardDescription className="flex flex-col">{post.author.name}</CardDescription>
-              <CardDescription className="flex flex-col">{format(new Date(post.createdAt), "MMM d")}</CardDescription>
-              <CardTitle>
-                <p className="hover:text-blue-700">
-                  <a href={`/posts/${post.id}`}>{post.title}</a>
-                </p>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>{/* <p>{post.tags.join(" ")}</p></CardContent>
-            <CardFooter className="w-full flex gap-1">
-              <Button variant="ghost">reactions</Button>
-              <Button variant="ghost">Add Comment</Button>
-              <p className="ml-auto"></p>
-            </CardFooter>
-          </Card>
-        ))} */}
-      </div>
-
-      <div className="w-72">
-        <Card>
-          <CardHeader>
-            <CardTitle>#discuss</CardTitle>
-            <CardDescription>Discussion threads targeting the whole community</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {threads.map((thread, i) => (
-              <div key={i}>
-                <Separator className="mb-4" />
-                <p className="mb-4">{thread.title}</p>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+        <div>
+          <span>Contentful Certified Content Manager Exam</span>
+        </div>
       </div>
     </div>
   );
