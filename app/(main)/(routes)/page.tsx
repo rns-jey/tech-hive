@@ -1,18 +1,12 @@
-import { Button } from "@/components/atoms/button";
 import { Separator } from "@/components/atoms/separator";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/molecules/avatar";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/organisms/card";
-import { db } from "@/lib/db";
-import { PostWithAuthor } from "@/types";
-import { SignedOut, SignInButton, SignUpButton } from "@clerk/nextjs";
-import { format } from "date-fns";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/organisms/card";
 
 export default async function Home() {
-  const posts = await db.post.findMany({
-    include: { author: true },
-    orderBy: { createdAt: "desc" },
-    take: 5,
-  });
+  // const posts = await db.post.findMany({
+  //   include: { author: true },
+  //   orderBy: { createdAt: "desc" },
+  //   take: 5,
+  // });
   const postss = [
     {
       author: "Magnus Flours",
@@ -79,7 +73,7 @@ export default async function Home() {
       {/* <div className="w-60 p-4 max-w-xs bg-white">Tech Hive is a community of 1,980,279 amazing developers</div> */}
 
       <div className="w-60">
-        <SignedOut>
+        {/* <SignedOut>
           <Card>
             <CardHeader>
               <CardTitle>Tech Hive is a community of 1,980,279 amazing developers</CardTitle>
@@ -101,7 +95,7 @@ export default async function Home() {
               </SignInButton>
             </CardFooter>
           </Card>
-        </SignedOut>
+        </SignedOut> */}
         <div className="flex flex-col">
           <div>Home</div>
           <div>Code of Conduct</div>
@@ -116,7 +110,7 @@ export default async function Home() {
           <p>Latest</p>
           <p>Top</p>
         </div>
-        {posts.map((post: PostWithAuthor) => (
+        {/* {posts.map((post: PostWithAuthor) => (
           <Card key={post.id}>
             <CardHeader>
               <Avatar>
@@ -131,14 +125,14 @@ export default async function Home() {
                 </p>
               </CardTitle>
             </CardHeader>
-            <CardContent>{/* <p>{post.tags.join(" ")}</p> */}</CardContent>
+            <CardContent>{/* <p>{post.tags.join(" ")}</p></CardContent>
             <CardFooter className="w-full flex gap-1">
               <Button variant="ghost">reactions</Button>
               <Button variant="ghost">Add Comment</Button>
               <p className="ml-auto"></p>
             </CardFooter>
           </Card>
-        ))}
+        ))} */}
       </div>
 
       <div className="w-72">

@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { Input } from "../atoms/input";
-import { Button } from "../atoms/button";
-import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+
 import { useRouter } from "next/navigation";
 
 export default function PageHeader() {
@@ -21,11 +20,11 @@ export default function PageHeader() {
         </a>
         <Input className="max-w-2xl mx-4 w" />
         <div className="ml-auto space-x-1 flex justify-center">
-          <SignedIn>
+          {/* <SignedIn>
             <Button variant="outline" onClick={() => handleClick()}>
               Create Post
             </Button>
-            {/* Mount the UserButton component */}
+            {/* Mount the UserButton component 
             <UserButton
               appearance={{
                 elements: {
@@ -35,14 +34,14 @@ export default function PageHeader() {
             />
           </SignedIn>
           <SignedOut>
-            {/* Signed out users get sign in button */}
+            {/* Signed out users get sign in button 
             <SignInButton>
               <Button>Login</Button>
             </SignInButton>
             <SignUpButton>
               <Button>Create account</Button>
             </SignUpButton>
-          </SignedOut>
+          </SignedOut> */}
         </div>
       </div>
     </header>
