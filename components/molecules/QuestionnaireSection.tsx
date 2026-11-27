@@ -29,6 +29,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "../ui/Questionnaire";
+import BeeTier from "./BeeTier";
 import ExamTimer, { formatDuration } from "./ExamTimer";
 
 type Question = {
@@ -184,28 +185,7 @@ export default function QuestionnaireSection({ topic, questions, timeMinutes }: 
 
             <p className="uppercase">{topic}</p>
 
-            <p className="text-4xl">Larva</p>
-
-            <p>Just hatched. Review what you missed and go again.</p>
-
-            <div className="grid grid-cols-4 gap-1">
-              <div>
-                <div className="h-1 bg-purple-700 rounded-xl" />
-                <p>Larva</p>
-              </div>
-              <div>
-                <div className="h-1 bg-muted-foreground/30 rounded-xl" />
-                <p>Worker</p>
-              </div>
-              <div>
-                <div className="h-1 bg-muted-foreground/30 rounded-xl" />
-                <p>Drone</p>
-              </div>
-              <div>
-                <div className="h-1 bg-muted-foreground/30 rounded-xl" />
-                <p>Queen Bee</p>
-              </div>
-            </div>
+            <BeeTier score={score} />
 
             <p>vs. previous attempt</p>
             <p>+8 pts (17%)</p>
