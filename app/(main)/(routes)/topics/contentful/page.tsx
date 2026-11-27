@@ -1,6 +1,7 @@
 import Hexagon from "@/components/atoms/Hexagon";
 import { buttonVariants } from "@/components/ui/Button";
 import { contentful } from "@/lib/contentful";
+import { cn } from "cn";
 import { ArrowLeftIcon, PlayIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -9,7 +10,7 @@ export default function ExamPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/" className={buttonVariants({ variant: "ghost", className: "touch-manipulation w-fit pl-0 h-11" })}>
+      <Link href="/" className={cn(buttonVariants({ variant: "ghost" }), "touch-manipulation w-fit pl-0 h-11")}>
         <ArrowLeftIcon /> All topics
       </Link>
 
@@ -24,7 +25,7 @@ export default function ExamPage() {
 
       <Link
         href="/topics/contentful/attempt"
-        className={buttonVariants({ className: "w-fit h-11 px-4 touch-manipulation" })}
+        className={cn(buttonVariants(), "w-fit h-11 px-4 touch-manipulation")}
       >
         <PlayIcon />
         Start exam
