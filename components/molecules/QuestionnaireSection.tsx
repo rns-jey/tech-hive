@@ -1,10 +1,20 @@
 "use client";
 
 import { cn } from "cn";
-import { ListChecksIcon, ListIcon, Undo2Icon, XIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CheckCircleIcon,
+  InfoIcon,
+  ListChecksIcon,
+  ListIcon,
+  Undo2Icon,
+  XCircleIcon,
+  XIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Hexagon from "../atoms/Hexagon";
+import { Alert, AlertDescription } from "../ui/Alert";
 import { Button, buttonVariants } from "../ui/Button";
 import { Card, CardContent, CardFooter } from "../ui/Card";
 import {
@@ -31,7 +41,6 @@ type Question = {
   question: string;
   choices: {
     value: string;
-    text: string;
   }[];
   correct: string[];
   explanation: string;
@@ -42,12 +51,16 @@ type QuestionnaireSectionProps = {
   timeMinutes: number;
 };
 
+type Result = Question & { picked: string[]; isCorrect: boolean };
+
 export default function QuestionnaireSection({ questions, timeMinutes }: QuestionnaireSectionProps) {
   const [score, setScore] = useState<number | null>(null);
   const [correct, setCorrect] = useState<number | null>(null);
   const [secondsTaken, setSecondsTaken] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   const startedAt = useRef(0);
+  const [mistakes, setMistakes] = useState<Result[]>([]);
+  const [review, setReview] = useState(false);
 
   // Restart the clock on first load and on every retake.
   useEffect(() => {
@@ -57,18 +70,17 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
   function grade(form: HTMLFormElement) {
     const formData = new FormData(form);
 
-    const correctCount = questions.filter((question) => {
-      const picked = formData.getAll(question.name) as string[]; // e.g. ["A"] or ["A", "C"]
-      return picked.length === question.correct.length && question.correct.every((value) => picked.includes(value));
-    }).length;
+    const results: Result[] = questions.map((question) => {
+      const picked = formData.getAll(question.name) as string[];
+      const isCorrect =
+        picked.length === question.correct.length && question.correct.every((value) => picked.includes(value));
 
-    const mistakes = questions.filter((question) => {
-      const picked = formData.getAll(question.name) as string[]; // e.g. ["A"] or ["A", "C"]
-      return picked.length !== question.correct.length || question.correct.every((value) => !picked.includes(value));
+      return { ...question, picked, isCorrect };
     });
 
-    console.log("Mistakes : ", mistakes);
+    const correctCount = results.filter((r) => r.isCorrect).length;
 
+    setMistakes(results.filter((r) => !r.isCorrect));
     setCorrect(correctCount);
     setSecondsTaken(Math.round((Date.now() - startedAt.current) / 1000));
     setScore(Math.round((correctCount / questions.length) * 100));
@@ -83,6 +95,78 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
   // submission while questions are unanswered, which is likely when time runs out.
   function handleExpire() {
     if (formRef.current) grade(formRef.current);
+  }
+
+  if (score !== null && review) {
+    return (
+      <div className="flex flex-col gap-2">
+        <Button
+          type="button"
+          variant="ghost"
+          className="touch-manipulation pl-0 w-fit"
+          onClick={() => setReview(false)}
+        >
+          <ArrowLeftIcon /> Results
+        </Button>
+
+        <div>
+          <p>Review missed questions</p>
+          {mistakes.length} of {questions.length} in Contentful Certified Content Manager
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {mistakes.map((mistake, i) => (
+            <article key={`${mistake.id}_mistake`} className="flex gap-4 border p-2 rounded-lg">
+              <span className="tabular-nums">{i + 1}</span>
+              <div className="flex flex-col gap-2">
+                <p>{mistake.question}</p>
+                <div className="grid grid-cols-2 items-start">
+                  <span className="inline-flex items-center gap-1">
+                    <XCircleIcon className="size-4 text-red-700" /> Your answer:
+                  </span>
+                  {mistake.picked.length > 0 ? (
+                    <ul>
+                      {mistake.picked.map((answer) => (
+                        <li key={answer}>{answer}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-muted-foreground">Not answered</p>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 items-start">
+                  <span className="inline-flex items-center gap-1">
+                    <CheckCircleIcon className="size-4 text-green-700" /> Correct:
+                  </span>
+                  <ul>
+                    {mistake.correct.map((answer) => (
+                      <li key={answer}>{answer}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Alert>
+                  <InfoIcon />
+                  <AlertDescription>{mistake.explanation}</AlertDescription>
+                </Alert>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11 px-4 w-fit"
+          onClick={() => {
+            setScore(null);
+          }}
+        >
+          <Undo2Icon />
+          Retake exam
+        </Button>
+      </div>
+    );
   }
 
   if (score !== null) {
@@ -143,9 +227,9 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
         </Button>
 
         <div className="flex gap-2">
-          <Button type="button" variant="outline" className="h-11 px-4">
+          <Button type="button" variant="outline" className="h-11 px-4" onClick={() => setReview(true)}>
             <ListChecksIcon />
-            Review 9 missed
+            Review {mistakes.length} missed
           </Button>
 
           <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-4")}>
@@ -181,7 +265,7 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
                 <QuestionnaireChoices>
                   {question.choices.map((choice) => (
                     <QuestionnaireChoice key={choice.value} value={choice.value}>
-                      <span>{choice.text}</span>
+                      <span>{choice.value}</span>
                     </QuestionnaireChoice>
                   ))}
                 </QuestionnaireChoices>
