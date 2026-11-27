@@ -14,7 +14,7 @@ export const contentful = {
     type: "multiple_choice = exactly one correct option · select_all = select all that apply (every key in correct must be chosen, and nothing else)",
     correct: "array of option keys",
   },
-  question_count: 512,
+  question_count: 511,
   modules: [
     {
       name: "1. Introduction to Contentful",
@@ -22,7 +22,7 @@ export const contentful = {
     },
     {
       name: "2. Building blocks",
-      question_count: 111,
+      question_count: 110,
     },
     {
       name: "3. Laying the foundation for smarter content operations",
@@ -2343,35 +2343,6 @@ export const contentful = {
       ],
       correct: ["B"],
       explanation: "The process starts with agreeing on business objectives with cross-functional stakeholders.",
-    },
-    {
-      id: "M2-031",
-      name: "m2-031",
-      module: "2. Building blocks",
-      section: "Design your content model",
-      lesson: "The process of modelling content",
-      type: "multiple_choice",
-      question: "Put the content modelling steps in order.",
-      choices: [
-        {
-          value: "A",
-          text: "Determine governance → Agree on objectives → Draft → Authoring experience → QA → Test",
-        },
-        {
-          value: "B",
-          text: "Draft → Test → QA → Agree on objectives → Governance → Authoring experience",
-        },
-        {
-          value: "C",
-          text: "Create draft model → Agree on objectives → Test → Governance → Authoring experience → QA",
-        },
-        {
-          value: "D",
-          text: "Agree on objectives → Determine governance → Design authoring experience → Create draft model → Test in practice → QA & go live",
-        },
-      ],
-      correct: ["D"],
-      explanation: "The 6 steps: Agree, Governance, Authoring experience, Draft, Test, QA & go live.",
     },
     {
       id: "M2-032",
