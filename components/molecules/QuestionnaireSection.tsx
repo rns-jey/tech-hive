@@ -208,7 +208,13 @@ export default function QuestionnaireSection({ topic, questions, timeMinutes }: 
         </Button>
 
         <div className="flex gap-2">
-          <Button type="button" variant="outline" className="h-11 px-4" onClick={() => setReview(true)}>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 px-4"
+            hidden={mistakes.length === 0}
+            onClick={() => setReview(true)}
+          >
             <ListChecksIcon />
             Review {mistakes.length} missed
           </Button>

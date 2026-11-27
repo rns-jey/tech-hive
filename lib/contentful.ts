@@ -10260,23 +10260,25 @@ export const contentful = {
       section: "Tags",
       lesson: "Story The marketing maze",
       type: "multiple_choice",
-      question: "In the JupitierGear story, how did the legal team quickly check content needing review?",
+      question:
+        "Your legal team must check certain entries before they go live, but keeps losing track of which ones need their review. What's the quickest way to give them a list of everything waiting for them?",
       choices: [
         {
-          value: "They read every entry",
+          value: "Ask them to open and check every entry in the space",
         },
         {
-          value: "They created saved views filtering content tagged NeedsReview",
+          value: "Tag those entries NeedsReview and share a saved view filtered by that tag",
         },
         {
-          value: "They used version history",
+          value: "Have them check each entry's version history",
         },
         {
-          value: "They used Launch",
+          value: "Add the entries to a Launch release",
         },
       ],
-      correct: ["They created saved views filtering content tagged NeedsReview"],
-      explanation: "Legal used saved views for everything tagged NeedsReview.",
+      correct: ["Tag those entries NeedsReview and share a saved view filtered by that tag"],
+      explanation:
+        "The tag marks which entries need legal's attention, and a saved view filtered by that tag turns them into a one-click list that stays current as entries are tagged. Version history shows past changes and Launch schedules publishing; neither tells legal what's waiting for them.",
     },
     {
       id: "M5-011",

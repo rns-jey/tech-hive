@@ -1,9 +1,9 @@
 import QuestionnaireSection from "@/components/molecules/QuestionnaireSection";
-import { pickRandomN } from "@/hooks/useQuestions";
+import { pickRandomQuestions } from "@/hooks/useQuestions";
 import { contentful } from "@/lib/contentful";
 
 export default function AttemptPage() {
-  const questions = pickRandomN(contentful.questions, 5);
+  const questions = pickRandomQuestions(contentful.questions, 5);
 
   return (
     <QuestionnaireSection
