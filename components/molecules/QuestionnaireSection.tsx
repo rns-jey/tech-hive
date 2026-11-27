@@ -47,13 +47,14 @@ type Question = {
 };
 
 type QuestionnaireSectionProps = {
+  topic: string;
   questions: Question[];
   timeMinutes: number;
 };
 
 type Result = Question & { picked: string[]; isCorrect: boolean };
 
-export default function QuestionnaireSection({ questions, timeMinutes }: QuestionnaireSectionProps) {
+export default function QuestionnaireSection({ topic, questions, timeMinutes }: QuestionnaireSectionProps) {
   const [score, setScore] = useState<number | null>(null);
   const [correct, setCorrect] = useState<number | null>(null);
   const [secondsTaken, setSecondsTaken] = useState(0);
@@ -111,7 +112,7 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
 
         <div>
           <p>Review missed questions</p>
-          {mistakes.length} of {questions.length} in Contentful Certified Content Manager
+          {mistakes.length} of {questions.length} in {topic}
         </div>
 
         <div className="flex flex-col gap-2">
@@ -181,7 +182,7 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
               </p>
             </Hexagon>
 
-            <p className="uppercase">Contentful certified content manager</p>
+            <p className="uppercase">{topic}</p>
 
             <p className="text-4xl">Larva</p>
 
@@ -248,7 +249,7 @@ export default function QuestionnaireSection({ questions, timeMinutes }: Questio
           <XIcon />
           Exit
         </Link>
-        <p className="text-sm">Contentful Certified Content Manager</p>
+        <p className="text-sm">{topic}</p>
       </div>
       <ExamTimer minutes={timeMinutes} onExpire={handleExpire} className="mb-2" />
       <Card>

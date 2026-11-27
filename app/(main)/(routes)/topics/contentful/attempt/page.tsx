@@ -5,5 +5,11 @@ import { contentful } from "@/lib/contentful";
 export default function AttemptPage() {
   const questions = pickRandomN(contentful.questions, 5);
 
-  return <QuestionnaireSection questions={questions} timeMinutes={contentful.exam_info.time_minutes} />;
+  return (
+    <QuestionnaireSection
+      topic={contentful.title}
+      questions={questions}
+      timeMinutes={contentful.exam_info.time_minutes}
+    />
+  );
 }
