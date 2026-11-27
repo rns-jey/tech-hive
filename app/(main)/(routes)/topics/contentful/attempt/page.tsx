@@ -3,11 +3,7 @@ import { pickRandomN } from "@/hooks/useQuestions";
 import { contentful } from "@/lib/contentful";
 
 export default function AttemptPage() {
-  const questions = pickRandomN(contentful.questions, 10);
+  const questions = pickRandomN(contentful.questions, 5);
 
-  return (
-    <div className="rounded-xl shadow-md p-4">
-      <QuestionnaireSection questions={questions} />
-    </div>
-  );
+  return <QuestionnaireSection questions={questions} timeMinutes={contentful.exam_info.time_minutes} />;
 }
